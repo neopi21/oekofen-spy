@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-# erstellt: Peter Fürle
-# holt Leistungswerte aus den JSON-Daten der Ökofen im KM6
-# ein Cronjob startet Skript jede 5 Minuten
+# erstellt: Peter Fürle für Python3
+# holt Leistungswerte aus den JSON-Daten der Ökofen Pelletheizung
+# ein Cronjob startet Skript jede 4 Minuten
+# unter der MIT-Lizenz auf https://gitlab.com/p3605/oekofen-spy verfügbar
 
 import io
 import sys
 import json
-#import urllib2 python2.7
 import urllib.request #python3
 import requests
 from influxdb import InfluxDBClient
@@ -14,9 +14,7 @@ from datetime import datetime
 import time
 
 #Wohnhaus Ökofen
-json_quelle = "http://192.168.200.189:4321/1yhb/all"
-fetchAll = True
-
+json_quelle = "http://192.168.200.xxx:4321/pass/all"
 
 # Configure InfluxDB connection variables
 host = "127.0.0.1" 
@@ -109,29 +107,11 @@ if len(sys.argv) == 2:
     print(sys.argv[1])
     d = json.loads(testfile)
 else:
-    if fetchAll:
-        # Leistungsdaten holen über die API
-        response = urllib.request.urlopen(json_quelle)
-        mydata = response.read()
-        #print mydata
-        d = json.loads(mydata.decode('cp1252'))
-    else:
-        # notfalls hier die nicht vorhandenen Bereich rausnehmen. Nicht jeder hat hk2 oder se1 oder circ1...
-        parts = ["system", "hk1", "hk2", "pu1", "ww1", "sk1", "se1", "pe1", "error", "weather","forecast"]
-        json_quelle = json_quelle.strip("all");
-        d = dict();
-        for key in parts:
-            partUrl = json_quelle + key
-            with urllib.request.urlopen(partUrl) as response:
-                mydata = response.read()
-                response.close()
-                if mydata != "":
-                    singleDict = json.loads(mydata.decode('cp1252'))
-                    d = d | singleDict
-                    #print(json.dumps(dest, sort_keys=True, indent=4))
-                else:
-                    print("Error: empty return for part "+key)
-                time.sleep(3)
+    # Leistungsdaten holen über die API
+    response = urllib.request.urlopen(json_quelle)
+    mydata = response.read()
+    #print mydata
+    d = json.loads(mydata.decode('cp1252'))
 
 
 # durch alle Elemente gehen

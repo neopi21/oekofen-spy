@@ -1,5 +1,5 @@
 ## Name
-Oekofen-Spy
+Oekofen-Spy .
 
 ## Description
 python script fetches JSON from pellet heating system Oekofen. 

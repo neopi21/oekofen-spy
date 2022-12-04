@@ -2,7 +2,9 @@
 Oekofen-Spy .
 
 ## Description
-Attention: Due to extensive size of ready prepared raspberrypi image i had to remove it.
+**Attention:**
+Due to extensive size of ready prepared raspberrypi image i had to remove it.
+
 python script fetches JSON from pellet heating system Oekofen.
 Data is sent to influx and dashboards are made with grafana.
 Oekofen pellet stove heating systems are available in different equipment variants. Options can be the number of heating circuits, circulation pumps, solar systems with/without yield measurement, fresh water stations and more. They even may be connected to your Fronius solar inverter.
@@ -33,8 +35,9 @@ Using the graphic representation of storage tank temperatures bottom, middle and
 ![solar history](/media/oekofen-spy_14Tage_Solarhistorie.png "solar yield history")
 ![modulation](/media/oekofen-spy_oekofen_Laufzeit_summe.png "modulation level and runtime")
 ![stirling info](/media/oekofen-spy_Stirling_Zusatzinfo.png "additional info if stirling in action")
-![runtime and starts](/media/Oekofen-Spy_Laufzeit_Start_Diff.png "starts in period")
-added csv support:
+![runtime and starts](/media/Oekofen-Spy_Laufzeit_Start_Diff.png "starts in period").
+
+with added csv support:
 ![feeding time](/media/Oekofen-Spy_Einschubzeit_csv.png "add values from daily .csv file")
 
 
@@ -100,7 +103,7 @@ please use the python script oekofen2influx.py from folder python3!
 
 modify the python script to access your Heater-IP and JSON password:
 
-`json_quelle = "http://192.168.22.189:4321/xxxx/all"`
+`json_quelle = "http://192.168.xx.xxx:4321/xxxx/all"`
 
 ## Backup
 **to back up your influx database using usb-stick and crontab:**
@@ -158,7 +161,8 @@ just multiply your pellets consumption by price you paid for.
 `SELECT non_negative_derivative(count("pe1_L_modulation"), 1m) *4/60 * 7.8 / 4.9 * 0.213 FROM "4Weeks"."heizung" WHERE "pe1_L_modulation" >10 AND  $timeFilter GROUP BY time(1m)`
 
 ### analyzing critical situations
-![powerusage](/media/Oekofen-Spy_Leistungsabfluss_HK2.png "modulation level and runtime")
+![powerusage](/media/Oekofen-Spy_Leistungsabfluss_HK2.png "modulation level and runtime").
+
 see here a 7.8kW stove fighting against the power ordered by HK2 and how long it takes to satisfy TPO.
 
 ## .scv support
@@ -166,11 +170,13 @@ as your oekofen generates a daily .csv file with additional values and values ot
 
 Regarding to 'http://ip.of.your.boiler/logfiles/pelletronic/' daily files are named as 'touch_20220120.csv' or sometimes with capital T.
 
-Every day you will get 1440 lines with approx. 60 colums. Start counting with 0. So column0 will be the date and column1 is the time this line has been generated. 
+Every day you will get 1440 lines with approx. 60 colums. Start counting with 0. So column0 will be the date and column1 is the time these lines has been generated. 
 Number of colums and sequence depends on installed options like circular pump, solar pump, # of heating circuits,..
 
-The python script oekofen_fetch_csv.py fetches the csv probably every 2 minutes and picks a colum from last / actual line. This data is sent to influx database with measurement "csv". Please call 'oekofen_fetch_csv.py feedingtime 25'
+The python script oekofen_fetch_csv.py fetches the csv probably every 2 minutes, depending on your crontab entry, and picks a colum from last / actual line. This data is sent to influx database with measurement "csv". Please call 'oekofen_fetch_csv.py feedingtime 25'
 if you want to have sensorname feedingtime and value from column 25.
+
+If you want to have more values from .csv file please add another line with suitable parameter for sensorname and column to your crontab.
 
 ## Support
 pf@nc-x.com

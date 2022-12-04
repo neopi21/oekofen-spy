@@ -2,7 +2,8 @@
 Oekofen-Spy .
 
 ## Description
-python script fetches JSON from pellet heating system Oekofen. 
+Attention: Due to extensive size of ready prepared raspberrypi image i had to remove it.
+python script fetches JSON from pellet heating system Oekofen.
 Data is sent to influx and dashboards are made with grafana.
 Oekofen pellet stove heating systems are available in different equipment variants. Options can be the number of heating circuits, circulation pumps, solar systems with/without yield measurement, fresh water stations and more. They even may be connected to your Fronius solar inverter.
 

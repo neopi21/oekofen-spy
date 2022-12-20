@@ -73,7 +73,7 @@ sudo /bin/systemctl start grafana-server
 HINT: sudo apt-get install -y grafana=9.0.8 (if using 32bit operating system)
 
 ```
-- and setup data source influxdb. 
+- and setup data source influxdb.
 - Import Grafana-Plugin 'sun and moon' as data source before importing dashboard
 - Import the Oekofen-spyxxx.json dashboard.
 - enhance your python3.x installation with 

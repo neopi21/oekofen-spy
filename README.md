@@ -138,6 +138,9 @@ My stoves are 7.8kW and exactly whats calculated for the buildings. So, if it ru
 
 ![consumption emission](/media/oekofen-spy_calculations.png "how to calculate emission and consumption")
 
+![consumption V3](/media/oekofen-spy_pellets_Verbrauch_V3.png "calculated consumption and .csv data").
+![consumption V4](/media/oekofen-spy_pellets_Verbrauch_V3.png "calculated consumption collection V4").
+
 #### To calculate the runtime use this formula:
 
 `SELECT non_negative_derivative(count("pe1_L_modulation"), 1m) *4 FROM "4Weeks"."heizung" WHERE "pe1_L_modulation" >10 AND  $timeFilter GROUP BY time(1m)`

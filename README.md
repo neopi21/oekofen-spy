@@ -173,18 +173,20 @@ just multiply your pellets consumption by price you paid for.
 
 see here a 7.8kW stove fighting against the power ordered by HK2 and how long it takes to satisfy TPO.
 
-## .scv support
-as your oekofen generates a daily .csv file with additional values and values other than available in JSON interface, you may pick up these values as well.
+## .scv support (only for JSON < V4.0)
+as your oekofen generates a daily '.csv' file with additional values and values other than available in JSON interface, you may pick up these values as well.
 
 Regarding to 'http://ip.of.your.boiler/logfiles/pelletronic/' daily files are named as 'touch_20220120.csv' or sometimes with capital T.
 
 Every day you will get 1440 lines with approx. 60 colums. Start counting with 0. So column0 will be the date and column1 is the time these lines has been generated. 
 Number of colums and sequence depends on installed options like circular pump, solar pump, # of heating circuits,..
 
-The python script oekofen_fetch_csv.py fetches the csv probably every 2 minutes, depending on your crontab entry, and picks a colum from last / actual line. This data is sent to influx database with measurement "csv". Please call 'oekofen_fetch_csv.py feedingtime 25'
+The python script 'oekofen_fetch_csv.py' fetches the csv probably every 2 minutes, depending on your crontab entry, and picks a colum from last / actual line. This data is sent to influx database with measurement "csv". Please call 'oekofen_fetch_csv.py feedingtime 25'
 if you want to have sensorname feedingtime and value from column 25.
 
 If you want to have more values from .csv file please add another line with suitable parameter for sensorname and column to your crontab.
+
+As JSON Versions since V4.x are not offering a local webserver anymore, there is no way to collect the .csv file anymore.
 
 ## Support
 pf@nc-x.com

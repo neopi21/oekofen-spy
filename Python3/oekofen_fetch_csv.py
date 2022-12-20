@@ -1,5 +1,5 @@
 ## -*- coding: utf-8 -*-
-#
+# funktioniert nicht mehr ab JSON V4.0 da dort kein lokaler Webserver mehr bereitsteht
 # python oekofen_fetch_csv.py
 # ermöglicht die csv von einer Pellematic abzuholen und einen Wert dort auszulesen
 # der Wert wird aus der letzten (aktuellen) Zeile geholt.

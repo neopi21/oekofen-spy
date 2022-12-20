@@ -38,16 +38,24 @@ Using the graphic representation of storage tank temperatures bottom, middle and
 ![runtime and starts](/media/Oekofen-Spy_Laufzeit_Start_Diff.png "starts in period").
 
 with added csv support:
+
 ![feeding time](/media/Oekofen-Spy_Einschubzeit_csv.png "add values from daily .csv file")
 
 
-## Installation
+## Installation using `install.sh` script
 Using a RaspberryPi 3B+ is more powerful as needed.
-
+run `install.sh`
+- it updates your RaspberryPi
+- it installs and starts your InfluxDB
+- it's setting up database oekofen with user and password as needed
+- it downloads, installs and starts Grafana 
+- it installs python3-influxdb
+- it restarts your RaspberryPi
 
 **ATTENTION:**
- Touch V3.10c and V3.10d only works if language is set to english. This avoids german Umlaut ÄÖÜß in JSON-File. 
+ Touch V3.10c and V3.10d only works if language at your boiler control is set to english. This avoids german Umlaut ÄÖÜß in JSON-File. 
 
+## only needed if you install manually without `setup.sh`
 
 - **Install influxdb** with `sudo apt install influxdb`. 
 - `sudo apt install influxdb-client` for terminal support
@@ -79,9 +87,9 @@ HINT: sudo apt-get install -y grafana=9.0.8 (if using 32bit operating system)
 - enhance your python3.x installation with 
 
 -- `sudo apt-get install python3-influxdb`
+## end of your manual installation without `setup.sh`
 
-
-### Install Grafana
+### configure Grafana
 
 To access data source settings, hover your mouse over the Configuration (gear) icon, then click Data sources, and then click the data source InfluxDB (InfluxQL)
 
@@ -97,7 +105,7 @@ To access data source settings, hover your mouse over the Configuration (gear) i
 ## Usage
 please use the python script oekofen2influx.py from folder python3!
 
-**edit your /etc/crontab:**
+**edit your /etc/crontab to poll data every 4 minutes:**
 
 `*/4 *  * * * pi   /usr/bin/python /home/pi/oekofen2influx.py`
 

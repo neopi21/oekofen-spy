@@ -118,7 +118,7 @@ modify the python script to access your Heater-IP and JSON password:
 
 `0 3   * * *  pi    /usr/bin/influxd backup -portable /media/tosh32/oekofenspy_influxdb_'date +\%Y-\%m-\%d'/`
 
-please replace ' with back tics `
+please replace ' with back tics ```
 you may need sudo `chown -R pi:pi /media/usbstick` first.
 
 This saves your influx databases in a folder including the date in its name.

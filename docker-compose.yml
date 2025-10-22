@@ -1,0 +1,27 @@
+version: '3.8'
+services:
+  influxdb:
+    image: influxdb:1.8
+    container_name: influxdb
+    ports:
+      - "8086:8086"
+    volumes:
+      - influxdb_data:/var/lib/influxdb
+
+  oekofen-spy:
+    build: .
+    container_name: oekofen-spy
+    environment:
+      JSON_QUELLE: ${JSON_QUELLE:-http://192.168.200.xxx:4321/pass/all}
+      INFLUX_HOST: ${INFLUX_HOST:-influxdb}
+      INFLUX_PORT: ${INFLUX_PORT:-8086}
+      INFLUX_USER: ${INFLUX_USER:-pellematic}
+      INFLUX_PASSWORD: ${INFLUX_PASSWORD:-smart}
+      INFLUX_DB: ${INFLUX_DB:-oekofen}
+      POLL_INTERVAL: ${POLL_INTERVAL:-240}
+    depends_on:
+      - influxdb
+    restart: unless-stopped
+
+volumes:
+  influxdb_data:

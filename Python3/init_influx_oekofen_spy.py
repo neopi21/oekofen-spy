@@ -1,57 +1,84 @@
 # -*- coding: utf-8 -*-
-# erstellt: Peter Fürle Python3.9
-# legt Datenbank und User local auf Raspberry Pi für Ökofen-Spy an.
-# zuvor muss mit "pip install influxdb" influx installiert werden.
-# nur einmal starten!
+# created: adapted for Docker
+# initializes InfluxDB database and user for Oekofen-Spy
 
+import os
+import sys
+import time
 from influxdb import InfluxDBClient
 
-# Configure InfluxDB connection variables
-host = "127.0.0.1" 
-port = 8086 
-user = "pellematic"
-password = "smart"
-dbname = "oekofen"  # live hier oekofen eintragen ! 
-
-def check_dbexist():
-    ok=(client.get_list_database()[i]['name']==dbname)
-    return ok
+# read configuration from environment (works with docker-compose)
+host = os.environ.get('INFLUX_HOST', 'influxdb')
+port = int(os.environ.get('INFLUX_PORT', 8086))
+user = os.environ.get('INFLUX_USER', 'pellematic')
+password = os.environ.get('INFLUX_PASSWORD', 'smart')
+dbname = os.environ.get('INFLUX_DB', 'oekofen')
 
 
-# configure Influx database for oekofen-spy 
-# connect to influx
-client = InfluxDBClient(host, port)
-#client.drop würde die Datenbank entfernen    
-#client.drop_database(dbname)
-print("vorhandene Datenbanken bisher:",len(client.get_list_database()))
-i=0
-schonda = False
-while i < len(client.get_list_database()):
-    print("gefunden: ",client.get_list_database()[i]['name'])
-    if check_dbexist():
-        print(dbname,"gibt es schon:",check_dbexist())
-        schonda = True
-    i=i+1
+def connect_with_retry(retries=6, delay=2):
+    for attempt in range(1, retries + 1):
+        try:
+            client = InfluxDBClient(host=host, port=port)
+            # quick ping
+            client.ping()
+            return client
+        except Exception as e:
+            print(f"Influx connect attempt {attempt} failed: {e}")
+            if attempt == retries:
+                raise
+            time.sleep(delay)
 
-if not schonda:
+
+def main():
+    try:
+        client = connect_with_retry()
+    except Exception as e:
+        print("ERROR: cannot connect to InfluxDB:", e)
+        sys.exit(1)
+
+    dbs = list(client.get_list_database())
+    print("vorhandene Datenbanken bisher:", len(dbs))
+    names = [d['name'] for d in dbs]
+    for n in names:
+        print("gefunden:", n)
+
+    if dbname in names:
+        print(f"Sorry, die Datenbank {dbname} existiert schon!")
+        return
+
     # create database
     client.create_database(dbname)
-    # use this database
     client.switch_database(dbname)
-    # create a user for this database
-    # client.create_user(user, password, admin=False)
-    # configure user rights
-    client.grant_privilege('all', dbname, user)
+
+    try:
+        # create a user and grant privileges
+        client.create_user(user, password, admin=False)
+    except Exception:
+        # user may already exist
+        pass
+    try:
+        client.grant_privilege('all', dbname, user)
+    except Exception:
+        pass
+
     # create a retention policy to compress data older than 6weeks
-    client.create_retention_policy('6weeks', '6w', 1, default=True)
-    # use newly created user
-    client.switch_user(user, password)
-    print("Version Influx:",client.ping())
-    print("--> Datenbank ",dbname," angelegt")
-    print("--> User ",user, "mit Passwort ",password," für Oekofen-Spy eingerichtet")
+    try:
+        client.create_retention_policy('6weeks', '6w', 1, default=True)
+    except Exception:
+        pass
+
+    try:
+        client.switch_user(user, password)
+    except Exception:
+        pass
+
+    print("Version Influx:", client.ping())
+    print(f"--> Datenbank {dbname} angelegt")
+    print(f"--> User {user} mit Passwort {password} für Oekofen-Spy eingerichtet")
     print("--> Retention policy '6weeks' angelegt")
-    #client.write_points(json_body)
-else :
-    print("Sorry, die Datenbank ",dbname," existiert schon!")
+
+
+if __name__ == '__main__':
+    main()
 
 

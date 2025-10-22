@@ -5,6 +5,7 @@ set -euo pipefail
 mkdir -p /var/log
 touch /var/log/oekofen_cron.log
 
-# start cron in foreground so the container keeps running
-cron -f >> /var/log/oekofen_cron.log 2>&1
+# start cron in background and forward log to stdout so `docker logs` shows it
+service cron start || cron
+tail -F /var/log/oekofen_cron.log
 

@@ -107,11 +107,17 @@ if len(sys.argv) == 2:
     print(sys.argv[1])
     d = json.loads(testfile)
 else:
-    response = urllib.request.urlopen(json_quelle)
-    mydata = response.read()
-    d = json.loads(mydata.decode('cp1252'))
+    try:
+        response = urllib.request.urlopen(json_quelle, timeout=10)
+        mydata = response.read()
+        d = json.loads(mydata.decode('cp1252'))
+    except Exception as e:
+        print(f"Warning: unable to fetch JSON from {json_quelle}: {e}")
+        d = None
 
-iter_dict(d)
-
-print("Alle Ökofen-Daten geholt und in InfluxDB -"+dbname+"- abgelegt")
+if d:
+    iter_dict(d)
+    print("Alle Ökofen-Daten geholt und in InfluxDB -"+dbname+"- abgelegt")
+else:
+    print("No data to process this run.")
 

@@ -23,5 +23,35 @@ services:
       - influxdb
     restart: unless-stopped
 
+  grafana:
+    image: grafana/grafana:9.0
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - influxdb
+    restart: unless-stopped
+
+  cron-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile.cron
+    container_name: oekofen-cron
+    environment:
+      INFLUX_HOST: ${INFLUX_HOST:-influxdb}
+      INFLUX_PORT: ${INFLUX_PORT:-8086}
+      INFLUX_USER: ${INFLUX_USER:-pellematic}
+      INFLUX_PASSWORD: ${INFLUX_PASSWORD:-smart}
+      INFLUX_DB: ${INFLUX_DB:-oekofen}
+      JSON_QUELLE: ${JSON_QUELLE:-http://192.168.200.xxx:4321/pass/all}
+    depends_on:
+      - influxdb
+    restart: unless-stopped
+
 volumes:
   influxdb_data:
+  grafana_data:

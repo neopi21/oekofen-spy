@@ -2,8 +2,7 @@ services:
   influxdb:
     image: influxdb:1.8
     container_name: oekofen-influxdb
-    ports:
-      - "8086:8086"
+    network_mode: "host"
     volumes:
       - influxdb_data:/var/lib/influxdb
     environment:
@@ -15,20 +14,17 @@ services:
   grafana:
     image: grafana/grafana:latest
     container_name: oekofen-grafana
-    ports:
-      - "3000:3000"
+    network_mode: "host"
     volumes:
       - grafana_data:/var/lib/grafana
       - ./grafana/provisioning:/etc/grafana/provisioning
       - ./oekofen-spy_dashboard_standard.json:/etc/grafana/dashboards/oekofen-dashboard.json
-    depends_on:
-      - influxdb
     environment:
       - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:-admin}
       - GF_INSTALL_PLUGINS=fetzerch-sunandmoon-datasource
       # Variables pour le datasource
-      - INFLUXDB_HOST=${INFLUXDB_HOST}
-      - INFLUXDB_PORT=${INFLUXDB_PORT}
+      - INFLUXDB_HOST=localhost
+      - INFLUXDB_PORT=8086
       - INFLUXDB_DATABASE=${INFLUXDB_DATABASE}
       - INFLUXDB_USER=${INFLUXDB_USER}
       - INFLUXDB_PASSWORD=${INFLUXDB_PASSWORD}
@@ -37,12 +33,12 @@ services:
     build: .
     container_name: oekofen-collector
     restart: unless-stopped
-    network_mode: "host"  # Permet d'accéder au réseau de l'hôte
+    network_mode: "host"
     environment:
       - OEKOFEN_HOST=${OEKOFEN_HOST}
       - OEKOFEN_PORT=${OEKOFEN_PORT}
       - OEKOFEN_PASSWORD=${OEKOFEN_PASSWORD}
-      - INFLUXDB_HOST=localhost  # Changé pour utiliser localhost au lieu de influxdb
+      - INFLUXDB_HOST=localhost
       - INFLUXDB_PORT=8086
       - INFLUXDB_USER=pellematic
       - INFLUXDB_PASSWORD=smart

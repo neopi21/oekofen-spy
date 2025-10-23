@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  influxdb:
+    image: influxdb:1.8
+    container_name: oekofen-influxdb
+    ports:
+      - "8086:8086"
+    volumes:
+      - influxdb_data:/var/lib/influxdb
+    environment:
+      - INFLUXDB_DB=oekofen
+      - INFLUXDB_USER=pellematic
+      - INFLUXDB_USER_PASSWORD=smart
+      - INFLUXDB_ADMIN_ENABLED=true
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: oekofen-grafana
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./oekofen-spy_dashboard_standard.json:/etc/grafana/provisioning/dashboards/oekofen-dashboard.json
+    depends_on:
+      - influxdb
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_INSTALL_PLUGINS=fetzerch-sunandmoon-datasource
+
+  oekofen-collector:
+    build: .
+    container_name: oekofen-collector
+    restart: unless-stopped
+    depends_on:
+      - influxdb
+    environment:
+      - OEKOFEN_HOST=${OEKOFEN_HOST}
+      - OEKOFEN_PORT=${OEKOFEN_PORT}
+      - OEKOFEN_PASSWORD=${OEKOFEN_PASSWORD}
+      - INFLUXDB_HOST=influxdb
+      - INFLUXDB_PORT=8086
+      - INFLUXDB_USER=pellematic
+      - INFLUXDB_PASSWORD=smart
+      - INFLUXDB_DATABASE=oekofen
+
+volumes:
+  influxdb_data:
+  grafana_data:

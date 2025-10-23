@@ -14,6 +14,7 @@ load_env_file() {
 load_env_file .env
 load_env_file .env.local
 load_env_file ".env.${OEKOFEN_ENV}"
+load_env_file ".env.${OEKOFEN_ENV}.local"
 
 # Lance docker-compose avec les variables d'environnement chargées
 exec docker compose "$@"

@@ -34,6 +34,7 @@ services:
     container_name: oekofen-collector
     restart: unless-stopped
     network_mode: "host"
+    command: ["python", "./oekofen2influx_new.py"]
     environment:
       - OEKOFEN_HOST=${OEKOFEN_HOST}
       - OEKOFEN_PORT=${OEKOFEN_PORT}
@@ -43,6 +44,7 @@ services:
       - INFLUXDB_USER=pellematic
       - INFLUXDB_PASSWORD=smart
       - INFLUXDB_DATABASE=oekofen
+      - PYTHONUNBUFFERED=1  # Pour voir les logs en temps réel
 
 volumes:
   influxdb_data:

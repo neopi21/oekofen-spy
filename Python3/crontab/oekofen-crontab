@@ -1,0 +1,2 @@
+# run oekofen collector every 4 minutes as root
+*/4 * * * * root /usr/bin/python3 /app/oekofen2influx.py >> /var/log/oekofen-cron.log 2>&1

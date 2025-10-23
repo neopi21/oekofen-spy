@@ -1,0 +1,75 @@
+version: '3.8'
+services:
+  influxdb:
+    image: influxdb:1.8
+    container_name: oekofen_influxdb
+    ports:
+      - "8086:8086"
+    environment:
+      - INFLUXDB_DB=oekofen
+      - INFLUXDB_ADMIN_ENABLED=true
+      - INFLUXDB_ADMIN_USER=pellematic
+      - INFLUXDB_ADMIN_PASSWORD=smart
+    volumes:
+      - influxdb-data:/var/lib/influxdb
+
+  oekofen-spy:
+    build:
+      context: ./Python3
+    container_name: oekofen_spy
+    depends_on:
+      - influxdb
+    environment:
+      - INFLUX_HOST=influxdb
+      - INFLUX_PORT=8086
+      - INFLUX_USER=pellematic
+      - INFLUX_PASSWORD=smart
+      - INFLUX_DB=oekofen
+      # Example: JSON_QUELLE should point to your stove
+      - JSON_QUELLE=http://192.168.1.105:4321/2L9K/all
+      # if you want to run periodically inside container set INTERVAL_SECONDS
+      - INTERVAL_SECONDS=10
+    # no bind-mount: use files baked into the image to preserve permissions
+    restart: unless-stopped
+  grafana:
+    image: grafana/grafana:9.5.0
+    container_name: oekofen_grafana
+    depends_on:
+      - influxdb
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_INSTALL_PLUGINS=fetzerch-sunandmoon-datasource
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./oekofen-spy_dashboard_standard.json:/var/lib/grafana/dashboards/oekofen_standard.json:ro
+      - ./oekofen-spy_dashboard_alternative.json:/var/lib/grafana/dashboards/oekofen_alternative.json:ro
+    restart: unless-stopped
+
+  oekofen-cron:
+    build:
+      context: ./Python3
+      dockerfile: cron.Dockerfile
+    container_name: oekofen_cron
+    depends_on:
+      - influxdb
+    environment:
+      - INFLUX_HOST=influxdb
+      - INFLUX_PORT=8086
+      - INFLUX_USER=pellematic
+      - INFLUX_PASSWORD=smart
+      - INFLUX_DB=oekofen
+      # JSON_QUELLE can be set here to point to the heater
+      # - JSON_QUELLE=http://192.168.1.105:4321/2L9K/all
+    volumes:
+      - ./Python3:/app:ro
+      - oekofen-cron-logs:/var/log
+    restart: unless-stopped
+
+volumes:
+  influxdb-data:
+  grafana-data:
+  oekofen-cron-logs:

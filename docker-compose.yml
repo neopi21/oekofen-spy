@@ -6,11 +6,19 @@ services:
       - oekofen-network
     volumes:
       - influxdb_data:/var/lib/influxdb
+      - ./influx/init-scripts:/docker-entrypoint-initdb.d
     environment:
-      - INFLUXDB_DB=oekofen
-      - INFLUXDB_USER=pellematic
-      - INFLUXDB_USER_PASSWORD=smart
+      # - INFLUXDB_DB=oekofen
+      # - INFLUXDB_USER=pellematic
+      # - INFLUXDB_USER_PASSWORD=smart
       - INFLUXDB_ADMIN_ENABLED=true
+    ports:
+      - 8086:8086
+    healthcheck:
+      test: "curl -f http://localhost:8086/ping"
+      interval: 5s
+      timeout: 10s
+      retries: 5
 
   grafana:
     image: grafana/grafana:latest
@@ -22,7 +30,7 @@ services:
     volumes:
       - grafana_data:/var/lib/grafana
       - ./grafana/provisioning:/etc/grafana/provisioning
-      - ./oekofen-spy_dashboard_standard.json:/etc/grafana/dashboards/oekofen-dashboard.json
+      - ./oekofen-spy_dashboard_standard.fr.json:/etc/grafana/dashboards/oekofen-dashboard.json
     environment:
       - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:-admin}
       - GF_INSTALL_PLUGINS=fetzerch-sunandmoon-datasource
@@ -33,7 +41,7 @@ services:
       - INFLUXDB_USER=${INFLUXDB_USER}
       - INFLUXDB_PASSWORD=${INFLUXDB_PASSWORD}
     ports:
-      - "3000:3000"
+      - 3000:3000
 
   oekofen-collector:
     build: .
@@ -42,6 +50,8 @@ services:
     networks:
       - oekofen-network
     command: ["python", "./oekofen2influx_new.py"]
+    volumes:
+      - ./Python3/oekofen2influx_new.py:/app/oekofen2influx_new.py
     depends_on:
       - influxdb
     environment:

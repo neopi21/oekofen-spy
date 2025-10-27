@@ -64,6 +64,8 @@ services:
       - INFLUXDB_PASSWORD=smart
       - INFLUXDB_DATABASE=oekofen
       - PYTHONUNBUFFERED=1  # Pour voir les logs en temps réel
+      - SCRIPT_INTERVAL=60  # Intervalle d'exécution en secondes
+      - SCRIPT_DEBUG=${SCRIPT_DEBUG:-false}  # Activer le mode debug si défini à 'true'
 
 volumes:
   influxdb_data:

@@ -106,5 +106,5 @@ if __name__ == "__main__":
             treatment()
         else:
             if isScriptDebug:
-                print(f"[DEBUG] En attente de la prochaine exécution.")
+                print(f"[DEBUG] En attente de la prochaine exécution mod.")
             time.sleep(5)

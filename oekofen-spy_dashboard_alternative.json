@@ -41,7 +41,7 @@
       "type": "row"
     },
     {
-      "datasource": "oekofen",
+      "datasource": "InfluxDB",
       "description": "",
       "fieldConfig": {
         "defaults": {
@@ -406,7 +406,7 @@
       "type": "table"
     },
     {
-      "datasource": "oekofen",
+      "datasource": "InfluxDB",
       "description": "",
       "fieldConfig": {
         "defaults": {
@@ -575,7 +575,7 @@
       "type": "gauge"
     },
     {
-      "datasource": "oekofen",
+      "datasource": "InfluxDB",
       "description": "",
       "fieldConfig": {
         "defaults": {
@@ -740,7 +740,7 @@
       "type": "gauge"
     },
     {
-      "datasource": "oekofen",
+      "datasource": "InfluxDB",
       "description": "",
       "fieldConfig": {
         "defaults": {
@@ -1060,7 +1060,7 @@
     },
     {
       "collapsed": false,
-      "datasource": "oekofen",
+      "datasource": "InfluxDB",
       "gridPos": {
         "h": 1,
         "w": 24,
@@ -1073,7 +1073,7 @@
       "type": "row"
     },
     {
-      "datasource": "oekofen",
+      "datasource": "InfluxDB",
       "description": "",
       "fieldConfig": {
         "defaults": {
@@ -1226,7 +1226,7 @@
       "type": "stat"
     },
     {
-      "datasource": "oekofen",
+      "datasource": "InfluxDB",
       "description": "",
       "fieldConfig": {
         "defaults": {
@@ -1351,7 +1351,7 @@
       "type": "stat"
     },
     {
-      "datasource": "oekofen",
+      "datasource": "InfluxDB",
       "description": "",
       "fieldConfig": {
         "defaults": {
@@ -1517,7 +1517,7 @@
     },
     {
       "collapsed": false,
-      "datasource": "oekofen",
+      "datasource": "InfluxDB",
       "gridPos": {
         "h": 1,
         "w": 24,
@@ -1530,7 +1530,7 @@
       "type": "row"
     },
     {
-      "datasource": "oekofen",
+      "datasource": "InfluxDB",
       "description": "",
       "fieldConfig": {
         "defaults": {
@@ -1729,7 +1729,7 @@
       "type": "stat"
     },
     {
-      "datasource": "oekofen",
+      "datasource": "InfluxDB",
       "description": "",
       "fieldConfig": {
         "defaults": {
@@ -1785,7 +1785,7 @@
       "type": "stat"
     },
     {
-      "datasource": "oekofen",
+      "datasource": "InfluxDB",
       "description": "",
       "fieldConfig": {
         "defaults": {
@@ -1842,7 +1842,7 @@
     },
     {
       "collapsed": false,
-      "datasource": "oekofen",
+      "datasource": "InfluxDB",
       "gridPos": {
         "h": 1,
         "w": 24,
@@ -1855,7 +1855,7 @@
       "type": "row"
     },
     {
-      "datasource": "oekofen",
+      "datasource": "InfluxDB",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -2113,7 +2113,7 @@
       "type": "timeseries"
     },
     {
-      "datasource": "oekofen",
+      "datasource": "InfluxDB",
       "description": "",
       "fieldConfig": {
         "defaults": {
@@ -2202,7 +2202,7 @@
       "type": "state-timeline"
     },
     {
-      "datasource": "oekofen",
+      "datasource": "InfluxDB",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -2466,7 +2466,7 @@
       "type": "timeseries"
     },
     {
-      "datasource": "oekofen",
+      "datasource": "InfluxDB",
       "description": "",
       "fieldConfig": {
         "defaults": {
@@ -3021,7 +3021,7 @@
       "type": "timeseries"
     },
     {
-      "datasource": "oekofen",
+      "datasource": "InfluxDB",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -3460,7 +3460,7 @@
       "type": "row"
     },
     {
-      "datasource": "oekofen",
+      "datasource": "InfluxDB",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -3796,7 +3796,7 @@
       "type": "timeseries"
     },
     {
-      "datasource": "oekofen",
+      "datasource": "InfluxDB",
       "description": "",
       "fieldConfig": {
         "defaults": {
@@ -3918,7 +3918,7 @@
       "type": "timeseries"
     },
     {
-      "datasource": "oekofen",
+      "datasource": "InfluxDB",
       "description": "",
       "fieldConfig": {
         "defaults": {
@@ -4051,7 +4051,7 @@
       "type": "timeseries"
     },
     {
-      "datasource": "oekofen",
+      "datasource": "InfluxDB",
       "description": "",
       "fieldConfig": {
         "defaults": {
@@ -4195,7 +4195,7 @@
       "id": 72,
       "panels": [
         {
-          "datasource": "oekofen",
+          "datasource": "InfluxDB",
           "fieldConfig": {
             "defaults": {
               "color": {
@@ -4400,7 +4400,7 @@
           "type": "table"
         },
         {
-          "datasource": "oekofen",
+          "datasource": "InfluxDB",
           "description": "",
           "fieldConfig": {
             "defaults": {
@@ -4552,7 +4552,7 @@
           "type": "timeseries"
         },
         {
-          "datasource": "oekofen",
+          "datasource": "InfluxDB",
           "description": "",
           "fieldConfig": {
             "defaults": {

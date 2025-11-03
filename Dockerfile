@@ -7,7 +7,7 @@ COPY Python3/requirements.txt .
 RUN pip install -r requirements.txt
 
 # Copie des scripts Python
-COPY Python3/oekofen2influx_new.py ./
+COPY Python3/*.py ./
 
 # Configuration par défaut
 ENV OEKOFEN_HOST="192.168.200.xxx" \

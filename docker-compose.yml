@@ -20,6 +20,24 @@ services:
       timeout: 10s
       retries: 5
 
+  # influxdb-mig:
+  #   image: influxdb:2
+  #   container_name: oekofen-influxdb-mig
+  #   networks:
+  #     - oekofen-network
+  #   volumes:
+  #     - influxdb_data:/var/lib/influxdb
+  #     - influxdb2_data:/var/lib/influxdb2
+  #   environment:
+  #     - DOCKER_INFLUXDB_INIT_MODE=upgrade
+  #     - DOCKER_INFLUXDB_INIT_USERNAME=my-user
+  #     - DOCKER_INFLUXDB_INIT_PASSWORD=my-password
+  #     - DOCKER_INFLUXDB_INIT_ORG=my-org
+  #     - DOCKER_INFLUXDB_INIT_BUCKET=my-bucket
+  #   ports:
+  #     - 8086:8086
+
+
   grafana:
     image: grafana/grafana:latest
     container_name: oekofen-grafana
@@ -52,6 +70,7 @@ services:
     command: ["python", "./oekofen2influx_new.py"]
     volumes:
       - ./Python3/oekofen2influx_new.py:/app/oekofen2influx_new.py
+      - ./Python3/infiniteLoop.py:/app/infiniteLoop.py
     depends_on:
       - influxdb
     environment:
@@ -64,11 +83,12 @@ services:
       - INFLUXDB_PASSWORD=smart
       - INFLUXDB_DATABASE=oekofen
       - PYTHONUNBUFFERED=1  # Pour voir les logs en temps réel
-      - SCRIPT_INTERVAL=60  # Intervalle d'exécution en secondes
+      - SCRIPT_INTERVAL=${SCRIPT_INTERVAL:-60}  # Intervalle d'exécution en secondes
       - SCRIPT_DEBUG=${SCRIPT_DEBUG:-false}  # Activer le mode debug si défini à 'true'
 
 volumes:
   influxdb_data:
+  influxdb2_data:
   grafana_data:
 
 networks:

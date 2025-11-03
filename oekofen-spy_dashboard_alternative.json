@@ -1222,7 +1222,7 @@
           "tags": []
         }
       ],
-      "title": "Pelletverbrauch",
+  "title": "Consommation de pellets",
       "type": "stat"
     },
     {
@@ -1346,7 +1346,7 @@
       ],
       "timeFrom": "1M",
       "timeShift": null,
-      "title": "Kosten",
+  "title": "Coûts",
       "transformations": [],
       "type": "stat"
     },
@@ -1512,7 +1512,7 @@
           "tags": []
         }
       ],
-      "title": "Füllstand",
+  "title": "Niveau de remplissage",
       "type": "gauge"
     },
     {
@@ -1526,7 +1526,7 @@
       },
       "id": 43,
       "panels": [],
-      "title": "Statistik",
+  "title": "Statistiques",
       "type": "row"
     },
     {
@@ -1851,7 +1851,7 @@
       },
       "id": 49,
       "panels": [],
-      "title": "Plots",
+  "title": "Graphiques",
       "type": "row"
     },
     {

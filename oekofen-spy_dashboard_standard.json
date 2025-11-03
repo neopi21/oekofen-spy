@@ -875,7 +875,7 @@
           ]
         }
       ],
-      "title": "Zustände",
+  "title": "États",
       "type": "stat"
     },
     {
@@ -1064,7 +1064,7 @@
       ],
       "thresholds": [],
       "timeRegions": [],
-      "title": "Heizkreis 1 / Fussbodenheizung",
+  "title": "Circuit chauffage 1 / Plancher chauffant",
       "tooltip": {
         "shared": true,
         "sort": 0,
@@ -1465,7 +1465,7 @@
           "tags": []
         }
       ],
-      "title": "Leistungsdaten Brenner",
+  "title": "Données de performance brûleur",
       "transformations": [
         {
           "id": "reduce",
@@ -1666,7 +1666,7 @@
       ],
       "thresholds": [],
       "timeRegions": [],
-      "title": "Heizkreis 2 / Heizkörper",
+  "title": "Circuit chauffage 2 / Radiateurs",
       "tooltip": {
         "shared": true,
         "sort": 0,
@@ -1801,7 +1801,7 @@
           ]
         }
       ],
-      "title": "Warmwasser",
+  "title": "Eau chaude",
       "type": "gauge"
     },
     {
@@ -1912,7 +1912,7 @@
           ]
         }
       ],
-      "title": "Modulation Brenner",
+  "title": "Modulation brûleur",
       "type": "gauge"
     },
     {

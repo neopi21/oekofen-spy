@@ -28,22 +28,23 @@ import sys
 import urllib
 import urllib.request #python3
 from datetime import date, timedelta
-from influxdb import InfluxDBClient
+import os
+from influxdb_client import InfluxDBClient, Point
+from influxdb_client.client.write_api import SYNCHRONOUS
 
 
 #hier die richtige IP-Adresse eintragen
-source = "http://192.168.22.189/logfiles/pelletronic/"
+source = os.environ.get("CSV_SOURCE_URL", "http://192.168.22.189/logfiles/pelletronic/")
 
-# Configure InfluxDB connection variables
-host = "127.0.0.1" 
-port = 8086 
-user = "pellematic"
-password = "smart"
-# notfalls auch anpassen
-dbname = "oekofen" 
+# InfluxDB v2 configuration
+INFLUX_URL = os.environ.get("INFLUX_URL", "http://influxdb:8086")
+INFLUX_TOKEN = os.environ.get("INFLUX_TOKEN", "changeme-token")
+INFLUX_ORG = os.environ.get("INFLUX_ORG", "my-org")
+INFLUX_BUCKET = os.environ.get("INFLUX_BUCKET", "oekofen")
 
-# Influx Datenbank verbinden
-client = InfluxDBClient(host, port, user, password, dbname)
+# Connect to InfluxDB v2
+client = InfluxDBClient(url=INFLUX_URL, token=INFLUX_TOKEN, org=INFLUX_ORG)
+write_api = client.write_api(write_options=SYNCHRONOUS)
 
 # den Dateinamen mit aktuellem Datum zusammenbauen
 d_heute = date.today()
@@ -65,12 +66,14 @@ except OSError:
 urllib.request.urlcleanup()
 
 # U-Prog um in die INflux-Datenbank eintragen
-def eintragen(measurement,name,wert):
+def eintragen(measurement, name, wert):
     if wert == "":
         wert = " "
-    info=[{"measurement": "oekofen","tags": {"bereich": measurement},"fields": {measurement+"_"+name+"n" : wert}}]
-    print(info)
-    client.write_points(info, time_precision='m')
+    try:
+        p = Point("oekofen").tag("bereich", str(measurement)).field(str(measurement) + "_" + str(name), wert)
+        write_api.write(bucket=INFLUX_BUCKET, org=INFLUX_ORG, record=p)
+    except Exception as e:
+        print("Write error:", e)
     return
 
 # U-Prog zum Prüfen ob Wert numerisch sein könnte, sonst String

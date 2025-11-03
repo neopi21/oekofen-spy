@@ -4,54 +4,53 @@
 # zuvor muss mit "pip install influxdb" influx installiert werden.
 # nur einmal starten!
 
-from influxdb import InfluxDBClient
+"""Initialisation helper for InfluxDB v2.
+Creates an organization and a bucket if they don't exist. Requires INFLUX_TOKEN with appropriate rights.
+"""
+import os
+from influxdb_client import InfluxDBClient
 
-# Configure InfluxDB connection variables
-host = "127.0.0.1" 
-port = 8086 
-user = "pellematic"
-password = "smart"
-dbname = "oekofen"  # live hier oekofen eintragen ! 
+INFLUX_URL = os.environ.get("INFLUX_URL", "http://localhost:8086")
+INFLUX_TOKEN = os.environ.get("INFLUX_TOKEN")
+INFLUX_ORG = os.environ.get("INFLUX_ORG", "oekofen-org")
+INFLUX_BUCKET = os.environ.get("INFLUX_BUCKET", "oekofen")
 
-def check_dbexist():
-    ok=(client.get_list_database()[i]['name']==dbname)
-    return ok
+if not INFLUX_TOKEN:
+    print("INFLUX_TOKEN must be set to run this script. It should be an admin token or have bucket/org create rights.")
+    raise SystemExit(1)
 
+client = InfluxDBClient(url=INFLUX_URL, token=INFLUX_TOKEN)
+orgs_api = client.organizations_api()
+buckets_api = client.buckets_api()
 
-# configure Influx database for oekofen-spy 
-# connect to influx
-client = InfluxDBClient(host, port)
-#client.drop würde die Datenbank entfernen    
-#client.drop_database(dbname)
-print("vorhandene Datenbanken bisher:",len(client.get_list_database()))
-i=0
-schonda = False
-while i < len(client.get_list_database()):
-    print("gefunden: ",client.get_list_database()[i]['name'])
-    if check_dbexist():
-        print(dbname,"gibt es schon:",check_dbexist())
-        schonda = True
-    i=i+1
+# ensure organization exists
+org = None
+orgs = orgs_api.get_organizations()
+for o in orgs:
+    if o.name == INFLUX_ORG:
+        org = o
+        break
 
-if not schonda:
-    # create database
-    client.create_database(dbname)
-    # use this database
-    client.switch_database(dbname)
-    # create a user for this database
-    # client.create_user(user, password, admin=False)
-    # configure user rights
-    client.grant_privilege('all', dbname, user)
-    # create a retention policy to compress data older than 6weeks
-    client.create_retention_policy('6weeks', '6w', 1, default=True)
-    # use newly created user
-    client.switch_user(user, password)
-    print("Version Influx:",client.ping())
-    print("--> Datenbank ",dbname," angelegt")
-    print("--> User ",user, "mit Passwort ",password," für Oekofen-Spy eingerichtet")
-    print("--> Retention policy '6weeks' angelegt")
-    #client.write_points(json_body)
-else :
-    print("Sorry, die Datenbank ",dbname," existiert schon!")
+if not org:
+    print(f"Creating org '{INFLUX_ORG}'")
+    org = orgs_api.create_organization(name=INFLUX_ORG)
+else:
+    print(f"Found org '{INFLUX_ORG}' (id={org.id})")
+
+# ensure bucket exists
+bucket = None
+existing = buckets_api.find_buckets().buckets
+for b in existing:
+    if b.name == INFLUX_BUCKET:
+        bucket = b
+        break
+
+if not bucket:
+    print(f"Creating bucket '{INFLUX_BUCKET}' in org '{INFLUX_ORG}'")
+    buckets_api.create_bucket(bucket_name=INFLUX_BUCKET, org_id=org.id)
+else:
+    print(f"Found bucket '{INFLUX_BUCKET}' (id={bucket.id})")
+
+print("Init checked/created. You can now use INFLUX_URL, INFLUX_TOKEN, INFLUX_ORG and INFLUX_BUCKET in your apps.")
 
 

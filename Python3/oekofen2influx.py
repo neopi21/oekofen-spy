@@ -9,41 +9,46 @@ import sys
 import json
 import urllib.request #python3
 import requests
-from influxdb import InfluxDBClient
+import os
 from datetime import datetime
 import time
+from influxdb_client import InfluxDBClient, Point
+from influxdb_client.client.write_api import SYNCHRONOUS
 
 #Wohnhaus Ökofen
-json_quelle = "http://192.168.200.xxx:4321/pass/all"
+json_quelle = os.environ.get("OEKOFEN_API_URL", "http://192.168.200.xxx:4321/pass/all")
 
-# Configure InfluxDB connection variables
-host = "127.0.0.1" 
-port = 8086 
-user = "pellematic"
-password = "smart"
-dbname = "oekofen" 
+# Configure InfluxDB v2 connection from environment
+INFLUX_URL = os.environ.get("INFLUX_URL", "http://influxdb:8086")
+INFLUX_TOKEN = os.environ.get("INFLUX_TOKEN", "changeme-token")
+INFLUX_ORG = os.environ.get("INFLUX_ORG", "my-org")
+INFLUX_BUCKET = os.environ.get("INFLUX_BUCKET", "oekofen")
 
 now = datetime.now()
 print(now.strftime("%Y-%m-%d, %H:%M:%S"))
 
-# Influx Datenbank verbinden
-client = InfluxDBClient(host, port, user, password, dbname)
+# Connect to InfluxDB v2
+client = InfluxDBClient(url=INFLUX_URL, token=INFLUX_TOKEN, org=INFLUX_ORG)
+write_api = client.write_api(write_options=SYNCHRONOUS)
 
 
 #line und json zusammenbauen
-def eintragen(measurement,name,wert):
+def eintragen(measurement, name, wert):
     if wert == "":
         wert = " "
-    #statt text lieber int ausgeben für stat in grafana
-    if wert == "true": 
+    # booleans/text -> numeric where possible
+    if str(wert).lower() == "true":
         wert = 1
         name = name + "_mod"
-    elif wert == "false":
+    elif str(wert).lower() == "false":
         wert = 0
         name = name + "_mod"
-    info=[{"measurement": "oekofen","tags": {"bereich": measurement},"fields": {measurement+"_"+name : wert}}]
-    #print(info)
-    client.write_points(info, time_precision='m')
+    # build point and write to bucket
+    try:
+        p = Point("oekofen").tag("bereich", str(measurement)).field(str(measurement) + "_" + str(name), wert)
+        write_api.write(bucket=INFLUX_BUCKET, org=INFLUX_ORG, record=p)
+    except Exception as e:
+        print("Write error:", e)
     return
 
 # prüfen ob Wert numerisch sein könnte, sonst String
@@ -108,15 +113,15 @@ if len(sys.argv) == 2:
     d = json.loads(testfile)
 else:
     # Leistungsdaten holen über die API
+    import urllib.request
     response = urllib.request.urlopen(json_quelle)
     mydata = response.read()
-    #print mydata
     d = json.loads(mydata.decode('cp1252'))
 
 
 # durch alle Elemente gehen
 iter_dict(d)
 
-print("Alle Ökofen-Daten geholt und in InfluxDB -"+dbname+"- abgelegt")
+print(f"Alle Ökofen-Daten geholt et stockées dans InfluxDB bucket '{INFLUX_BUCKET}'")
 #---------------- alle Werte abgefragt
 

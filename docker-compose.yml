@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  influxdb:
+    image: influxdb:2.7
+    container_name: oekofen_influxdb
+    ports:
+      - "8086:8086"
+    environment:
+      - INFLUXDB_INIT_USERNAME=${INFLUX_INIT_USERNAME:-pellematic}
+      - INFLUXDB_INIT_PASSWORD=${INFLUX_INIT_PASSWORD:-smart}
+      - INFLUXDB_INIT_ORG=${INFLUX_INIT_ORG:-oekofen-org}
+      - INFLUXDB_INIT_BUCKET=${INFLUX_INIT_BUCKET:-oekofen}
+      - INFLUXDB_INIT_ADMIN_TOKEN=${INFLUX_INIT_ADMIN_TOKEN:-change_me_token}
+    volumes:
+      - influxdb-data:/var/lib/influxdb2
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:9.5
+    container_name: oekofen_grafana
+    depends_on:
+      - influxdb
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./oekofen-spy_dashboard_standard.json:/var/lib/grafana/dashboards/oekofen_standard.json:ro
+      - ./oekofen-spy_dashboard_alternative.json:/var/lib/grafana/dashboards/oekofen_alternative.json:ro
+    environment:
+      - GF_INSTALL_PLUGINS=
+    restart: unless-stopped
+
+  oekofen-collector:
+    build:
+      context: .
+      dockerfile: Python3/Dockerfile
+    container_name: oekofen_collector
+    depends_on:
+      - influxdb
+    environment:
+      - INFLUX_URL=${INFLUX_URL}
+      - INFLUX_TOKEN=${INFLUX_TOKEN}
+      - INFLUX_ORG=${INFLUX_ORG}
+      - INFLUX_BUCKET=${INFLUX_BUCKET}
+      - OEKOFEN_API_URL=${OEKOFEN_API_URL}
+    restart: unless-stopped
+
+  csv-importer:
+    build:
+      context: .
+      dockerfile: Python3/Dockerfile
+    container_name: oekofen_csv_importer
+    depends_on:
+      - influxdb
+    volumes:
+      - ./csv:/data/csv:ro
+    environment:
+      - INFLUX_URL=${INFLUX_URL}
+      - INFLUX_TOKEN=${INFLUX_TOKEN}
+      - INFLUX_ORG=${INFLUX_ORG}
+      - INFLUX_BUCKET=${INFLUX_BUCKET}
+      - CSV_DIR=/data/csv
+    command: ["/bin/sh","-c","while true; do python /app/Python3/csv_importer.py || true; sleep 60; done"]
+    restart: unless-stopped
+
+volumes:
+  influxdb-data:
+    driver: local

@@ -2,35 +2,12 @@
 # This script will install dependencies for the Oekofen Monitoring tool.
 # originally created by Konrad https://github.com/creadicted
 
-apt-get update
+echo "Ce script était utilisé pour l'installation native. Préférez maintenant docker-compose.
+Pour démarrer l'ensemble (InfluxDB v2 + Grafana + collecteurs), copiez .env.example vers .env et lancez :
 
-## Install influxdb
-apt-get -y install influxdb
-apt-get -y install influxdb-client
+	docker compose up -d
 
-## Once installed, start the influxdb service.
-systemctl start influxdb
-
-# Configure the InfluxDB Server
-influx -execute "create database oekofen"
-influx -execute "SHOW DATABASES"
-influx -execute "CREATE USER pellematic WITH PASSWORD 'smart' WITH ALL PRIVILEGES"
-influx -execute "grant all privileges on oekofen to pellematic"
-
-# Install Grafana for Pi
-wget -q -O - https://packages.grafana.com/gpg.key | sudo apt-key add -
-echo "deb https://packages.grafana.com/oss/deb stable main" | sudo tee -a /etc/apt/sources.list.d/grafana.list
-sudo apt-get install -y grafana
-### Enable the Grafana server
-sudo /bin/systemctl enable grafana-server
-### Start the Grafana server
-sudo /bin/systemctl start grafana-server
-
-apt-get -y install python3-influxdb
-
-# Install Python dependencies
-pip3 install python-dotenv
-
-# Restart
-shutdown -r now
+Les scripts Python attendent les variables d'environnement suivantes : INFLUX_URL, INFLUX_TOKEN, INFLUX_ORG, INFLUX_BUCKET.
+Voir .env.example pour les valeurs par défaut.
+"
 

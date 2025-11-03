@@ -17,7 +17,7 @@ services:
     restart: unless-stopped
 
   grafana:
-    image: grafana/grafana:9.5
+    image: grafana/grafana:latest
     container_name: oekofen_grafana
     depends_on:
       - influxdb

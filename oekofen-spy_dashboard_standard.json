@@ -165,7 +165,7 @@
           "alias": "Starts gesamt",
           "datasource": {
             "type": "influxdb",
-            "uid": "${DS_INFLUXDB}"
+            "uid": "oekofen-influx"
           },
           "groupBy": [
             {
@@ -212,7 +212,7 @@
           "alias": "Laufzeit gesamt",
           "datasource": {
             "type": "influxdb",
-            "uid": "${DS_INFLUXDB}"
+            "uid": "oekofen-influx"
           },
           "groupBy": [
             {
@@ -260,7 +260,7 @@
           "alias": "Laufzeit Durchschnitt",
           "datasource": {
             "type": "influxdb",
-            "uid": "${DS_INFLUXDB}"
+            "uid": "oekofen-influx"
           },
           "groupBy": [
             {
@@ -308,7 +308,7 @@
           "alias": "Einmal WW",
           "datasource": {
             "type": "influxdb",
-            "uid": "${DS_INFLUXDB}"
+            "uid": "oekofen-influx"
           },
           "groupBy": [
             {
@@ -350,7 +350,7 @@
           "alias": "AK",
           "datasource": {
             "type": "influxdb",
-            "uid": "${DS_INFLUXDB}"
+            "uid": "oekofen-influx"
           },
           "groupBy": [
             {
@@ -398,7 +398,7 @@
           "alias": "BR",
           "datasource": {
             "type": "influxdb",
-            "uid": "${DS_INFLUXDB}"
+            "uid": "oekofen-influx"
           },
           "groupBy": [
             {
@@ -446,7 +446,7 @@
           "alias": "not",
           "datasource": {
             "type": "influxdb",
-            "uid": "${DS_INFLUXDB}"
+            "uid": "oekofen-influx"
           },
           "groupBy": [
             {
@@ -494,7 +494,7 @@
           "alias": "stb",
           "datasource": {
             "type": "influxdb",
-            "uid": "${DS_INFLUXDB}"
+            "uid": "oekofen-influx"
           },
           "groupBy": [
             {
@@ -542,7 +542,7 @@
           "alias": "HK1 Pumpe",
           "datasource": {
             "type": "influxdb",
-            "uid": "${DS_INFLUXDB}"
+            "uid": "oekofen-influx"
           },
           "groupBy": [
             {
@@ -590,7 +590,7 @@
           "alias": "HK2 Pumpe",
           "datasource": {
             "type": "influxdb",
-            "uid": "${DS_INFLUXDB}"
+            "uid": "oekofen-influx"
           },
           "groupBy": [
             {
@@ -638,7 +638,7 @@
           "alias": "PU1 Pumpe",
           "datasource": {
             "type": "influxdb",
-            "uid": "${DS_INFLUXDB}"
+            "uid": "oekofen-influx"
           },
           "groupBy": [
             {
@@ -686,7 +686,7 @@
           "alias": "WW1 Pumpe",
           "datasource": {
             "type": "influxdb",
-            "uid": "${DS_INFLUXDB}"
+            "uid": "oekofen-influx"
           },
           "groupBy": [
             {
@@ -734,7 +734,7 @@
           "alias": "Zirk Pumpe",
           "datasource": {
             "type": "influxdb",
-            "uid": "${DS_INFLUXDB}"
+            "uid": "oekofen-influx"
           },
           "groupBy": [
             {
@@ -782,7 +782,7 @@
           "alias": "SK1 Pumpe",
           "datasource": {
             "type": "influxdb",
-            "uid": "${DS_INFLUXDB}"
+            "uid": "oekofen-influx"
           },
           "groupBy": [
             {
@@ -830,7 +830,7 @@
           "alias": "Aussentemp",
           "datasource": {
             "type": "influxdb",
-            "uid": "${DS_INFLUXDB}"
+            "uid": "oekofen-influx"
           },
           "groupBy": [
             {
@@ -887,7 +887,7 @@
       "dashes": false,
       "datasource": {
         "type": "influxdb",
-        "uid": "${DS_INFLUXDB}"
+        "uid": "oekofen-influx"
       },
       "fieldConfig": {
         "defaults": {
@@ -1095,7 +1095,7 @@
     {
       "datasource": {
         "type": "influxdb",
-        "uid": "${DS_INFLUXDB}"
+        "uid": "oekofen-influx"
       },
       "fieldConfig": {
         "defaults": {
@@ -1488,7 +1488,7 @@
       "dashes": false,
       "datasource": {
         "type": "influxdb",
-        "uid": "${DS_INFLUXDB}"
+        "uid": "oekofen-influx"
       },
       "description": "",
       "fieldConfig": {
@@ -1697,7 +1697,7 @@
     {
       "datasource": {
         "type": "influxdb",
-        "uid": "${DS_INFLUXDB}"
+        "uid": "oekofen-influx"
       },
       "description": "",
       "fieldConfig": {
@@ -1807,7 +1807,7 @@
     {
       "datasource": {
         "type": "influxdb",
-        "uid": "${DS_INFLUXDB}"
+        "uid": "oekofen-influx"
       },
       "description": "",
       "fieldConfig": {
@@ -1918,7 +1918,7 @@
     {
       "datasource": {
         "type": "influxdb",
-        "uid": "${DS_INFLUXDB}"
+        "uid": "oekofen-influx"
       },
       "description": "",
       "fieldConfig": {
@@ -2028,7 +2028,7 @@
     {
       "datasource": {
         "type": "influxdb",
-        "uid": "${DS_INFLUXDB}"
+        "uid": "oekofen-influx"
       },
       "description": "",
       "fieldConfig": {
@@ -2138,7 +2138,7 @@
     {
       "datasource": {
         "type": "influxdb",
-        "uid": "${DS_INFLUXDB}"
+        "uid": "oekofen-influx"
       },
       "fieldConfig": {
         "defaults": {
@@ -2371,7 +2371,7 @@
     {
       "datasource": {
         "type": "influxdb",
-        "uid": "${DS_INFLUXDB}"
+        "uid": "oekofen-influx"
       },
       "description": "wo kommen die Anforderungen her ?",
       "fieldConfig": {
@@ -2749,7 +2749,7 @@
     {
       "datasource": {
         "type": "influxdb",
-        "uid": "${DS_INFLUXDB}"
+        "uid": "oekofen-influx"
       },
       "fieldConfig": {
         "defaults": {
@@ -3001,7 +3001,7 @@
           "alias": "Brennerlaufzeit",
           "datasource": {
             "type": "influxdb",
-            "uid": "${DS_INFLUXDB}"
+            "uid": "oekofen-influx"
           },
           "groupBy": [
             {
@@ -3100,7 +3100,7 @@
           "alias": "Pelletsverbrauch",
           "datasource": {
             "type": "influxdb",
-            "uid": "${DS_INFLUXDB}"
+            "uid": "oekofen-influx"
           },
           "groupBy": [
             {
@@ -3199,7 +3199,7 @@
           "alias": "CO2-Ausstoss",
           "datasource": {
             "type": "influxdb",
-            "uid": "${DS_INFLUXDB}"
+            "uid": "oekofen-influx"
           },
           "groupBy": [
             {
@@ -3298,7 +3298,7 @@
           "alias": "Brennerlaufzeit",
           "datasource": {
             "type": "influxdb",
-            "uid": "${DS_INFLUXDB}"
+            "uid": "oekofen-influx"
           },
           "groupBy": [
             {
@@ -3357,7 +3357,7 @@
       "dashes": false,
       "datasource": {
         "type": "influxdb",
-        "uid": "${DS_INFLUXDB}"
+        "uid": "oekofen-influx"
       },
       "fieldConfig": {
         "defaults": {
@@ -3520,7 +3520,7 @@
           "alias": "Wegstrecke",
           "datasource": {
             "type": "influxdb",
-            "uid": "${DS_INFLUXDB}"
+            "uid": "oekofen-influx"
           },
           "groupBy": [
             {
@@ -3619,7 +3619,7 @@
           "alias": "Kosten",
           "datasource": {
             "type": "influxdb",
-            "uid": "${DS_INFLUXDB}"
+            "uid": "oekofen-influx"
           },
           "groupBy": [
             {
@@ -3733,7 +3733,7 @@
           "alias": "Ertrag",
           "datasource": {
             "type": "influxdb",
-            "uid": "${DS_INFLUXDB}"
+            "uid": "oekofen-influx"
           },
           "groupBy": [
             {
@@ -3825,7 +3825,7 @@
     {
       "datasource": {
         "type": "influxdb",
-        "uid": "${DS_INFLUXDB}"
+        "uid": "oekofen-influx"
       },
       "fieldConfig": {
         "defaults": {

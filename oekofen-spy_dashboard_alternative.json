@@ -883,7 +883,7 @@
           "measurement": "hk1",
           "orderByTime": "ASC",
           "policy": "default",
-          "query": "SELECT last(\"L_pump\") FROM \"hk1\" WHERE $timeFilter GROUP BY time($__interval) fill(null)",
+          "query": "from(bucket: \"oekofen\") |> range(start: $__from, stop: $__to) |> filter(fn: (r) => r._measurement == \"hk1\" and r._field == \"L_pump\") |> aggregateWindow(every: $__interval, fn: last, createEmpty: false)",
           "rawQuery": true,
           "refId": "I",
           "resultFormat": "time_series",
@@ -1292,7 +1292,7 @@
         {
           "alias": "Heute",
           "hide": false,
-          "query": "SELECT last(\"storage_fill_today\")/1000*$pelletCosts  FROM \"pe1\" WHERE $timeFilter GROUP BY time($__interval) fill(null) ",
+          "query": "from(bucket: \"oekofen\") |> range(start: $__from, stop: $__to) |> filter(fn: (r) => r._measurement == \"pe1\" and r._field == \"storage_fill_today\") |> aggregateWindow(every: $__interval, fn: last, createEmpty: false) |> map(fn: (r) => ({ r with _value: r._value / 1000.0 * $pelletCosts }))",
           "rawQuery": true,
           "refId": "B"
         },
@@ -1453,8 +1453,8 @@
           "measurement": "pe1",
           "orderByTime": "ASC",
           "policy": "default",
-          "query": "SELECT non_negative_derivative(count(\"L_modulation\"), 1m) *4/60*1.8 FROM \"pe1\" WHERE \"L_modulation\" >10 AND  $timeFilter GROUP BY time(1m)",
-          "rawQuery": false,
+          "query": "from(bucket: \"oekofen\") |> range(start: $__from, stop: $__to) |> filter(fn: (r) => r._measurement == \"pe1\" and r._field == \"L_modulation\") |> filter(fn: (r) => r._value > 10) |> aggregateWindow(every: 1m, fn: count, createEmpty: false) |> map(fn: (r) => ({ r with _value: r._value * (4.0/60.0*1.8) }))",
+          "rawQuery": true,
           "refId": "D",
           "resultFormat": "time_series",
           "select": [
@@ -1777,7 +1777,7 @@
       "targets": [
         {
           "alias": "Laufzeit im Zeitraum",
-          "query": "SELECT non_negative_derivative(count(\"L_modulation\"), 1m) *2 FROM \"pe1\" WHERE \"L_modulation\" >10 AND  $timeFilter GROUP BY time(1m) ",
+          "query": "from(bucket: \"oekofen\") |> range(start: $__from, stop: $__to) |> filter(fn: (r) => r._measurement == \"pe1\" and r._field == \"L_modulation\") |> filter(fn: (r) => r._value > 10) |> aggregateWindow(every: 1m, fn: count, createEmpty: false) |> map(fn: (r) => ({ r with _value: r._value * 2.0 }))",
           "rawQuery": true,
           "refId": "A"
         }
@@ -1833,7 +1833,7 @@
       "targets": [
         {
           "alias": "Starts im Zeitraum",
-          "query": "SELECT non_negative_derivative(count(\"L_modulation\"), 1m)  FROM \"pe1\" WHERE \"L_modulation\" >10 AND  $timeFilter GROUP BY time(1m)",
+          "query": "from(bucket: \"oekofen\") |> range(start: $__from, stop: $__to) |> filter(fn: (r) => r._measurement == \"pe1\" and r._field == \"L_modulation\") |> filter(fn: (r) => r._value > 10) |> aggregateWindow(every: 1m, fn: count, createEmpty: false)",
           "rawQuery": true,
           "refId": "A"
         }
@@ -1980,8 +1980,8 @@
           "measurement": "hk1",
           "orderByTime": "ASC",
           "policy": "default",
-          "query": "SELECT last(\"hk1_L_flowtemp_act\") FROM \"heizung\" WHERE $timeFilter GROUP BY time($__interval) fill(null)",
-          "rawQuery": false,
+          "query": "from(bucket: \"oekofen\") |> range(start: $__from, stop: $__to) |> filter(fn: (r) => r._measurement == \"heizung\" and r._field == \"hk1_L_flowtemp_act\") |> aggregateWindow(every: $__interval, fn: last, createEmpty: false)",
+          "rawQuery": true,
           "refId": "A",
           "resultFormat": "time_series",
           "select": [
@@ -2014,8 +2014,8 @@
           "measurement": "hk1",
           "orderByTime": "ASC",
           "policy": "default",
-          "query": "SELECT last(\"hk1_L_flowtemp_set\") FROM \"4Weeks\".\"heizung\" WHERE (\"bereich\" = 'hk1') AND $timeFilter GROUP BY time($__interval) fill(null)",
-          "rawQuery": false,
+          "query": "from(bucket: \"oekofen\") |> range(start: $__from, stop: $__to) |> filter(fn: (r) => r._measurement == \"heizung\" and r[\"bereich\"] == \"hk1\" and r._field == \"hk1_L_flowtemp_set\") |> aggregateWindow(every: $__interval, fn: last, createEmpty: false)",
+          "rawQuery": true,
           "refId": "B",
           "resultFormat": "time_series",
           "select": [
@@ -2177,8 +2177,8 @@
           "measurement": "hk1",
           "orderByTime": "ASC",
           "policy": "default",
-          "query": "SELECT last(\"L_pump\") FROM \"hk1\" WHERE $timeFilter GROUP BY time(2m)",
-          "rawQuery": false,
+          "query": "from(bucket: \"oekofen\") |> range(start: $__from, stop: $__to) |> filter(fn: (r) => r._measurement == \"hk1\" and r._field == \"L_pump\") |> aggregateWindow(every: 2m, fn: last, createEmpty: false)",
+          "rawQuery": true,
           "refId": "B",
           "resultFormat": "time_series",
           "select": [
@@ -2363,8 +2363,8 @@
           "measurement": "sk1",
           "orderByTime": "ASC",
           "policy": "default",
-          "query": "SELECT last(\"L_koll_temp\") FROM \"sk1\" WHERE $timeFilter GROUP BY time($__interval) fill(null)",
-          "rawQuery": false,
+          "query": "from(bucket: \"oekofen\") |> range(start: $__from, stop: $__to) |> filter(fn: (r) => r._measurement == \"sk1\" and r._field == \"L_koll_temp\") |> aggregateWindow(every: $__interval, fn: last, createEmpty: false)",
+          "rawQuery": true,
           "refId": "A",
           "resultFormat": "time_series",
           "select": [

@@ -3419,7 +3419,7 @@
           "measurement": "pe1",
           "orderByTime": "ASC",
           "policy": "default",
-          "query": "SELECT last(\"hk1_L_flowtemp_set\") FROM \"4Weeks\".\"heizung\" WHERE (\"bereich\" = 'hk1') AND $timeFilter GROUP BY time($__interval) fill(null)",
+          "query": "from(bucket: \"oekofen\")\n  |> range(start: $__from, stop: $__to)\n  |> filter(fn: (r) => r._measurement == \"oekofen\" and r._field == \"hk1_L_flowtemp_set\" and r.bereich == \"hk1\")\n  |> aggregateWindow(every: $__interval, fn: last, createEmpty: false)",
           "rawQuery": false,
           "refId": "F",
           "resultFormat": "time_series",

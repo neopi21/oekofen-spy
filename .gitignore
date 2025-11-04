@@ -1,0 +1,19 @@
+# Environment files (secrets)
+.env
+.env.local
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Editor/temp
+.vscode/
+*.swp
+
+# OS files
+.DS_Store
+
+# Docker
+.env.*.local
+/backup
+/csv

@@ -3,5 +3,7 @@ WORKDIR /app
 COPY requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir -r /app/requirements.txt
 COPY Python3 /app/Python3
+COPY Python3/entrypoint.sh /app/entrypoint.sh
+RUN chmod +x /app/entrypoint.sh
 ENV PYTHONUNBUFFERED=1
-CMD ["/bin/sh", "-c", "while true; do python /app/Python3/oekofen2influx.py || true; sleep 60; done"]
+CMD ["/bin/sh", "/app/entrypoint.sh"]

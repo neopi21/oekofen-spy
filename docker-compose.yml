@@ -24,10 +24,15 @@ services:
     ports:
       - "3000:3000"
     volumes:
+      - ./provisioning/grafana/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./provisioning/grafana/dashboards:/etc/grafana/provisioning/dashboards:ro
       - ./oekofen-spy_dashboard_standard.json:/var/lib/grafana/dashboards/oekofen_standard.json:ro
       - ./oekofen-spy_dashboard_alternative.json:/var/lib/grafana/dashboards/oekofen_alternative.json:ro
     environment:
       - GF_INSTALL_PLUGINS=
+      - GF_AUTH_DISABLE_LOGIN_FORM=false
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Viewer
     restart: unless-stopped
 
   oekofen-collector:
@@ -44,6 +49,8 @@ services:
       - INFLUX_BUCKET=${INFLUX_BUCKET}
       - OEKOFEN_API_URL=${OEKOFEN_API_URL}
     restart: unless-stopped
+    volumes:
+      - ./Python3:/app/Python3:ro
 
   csv-importer:
     build:
@@ -52,14 +59,15 @@ services:
     container_name: oekofen_csv_importer
     depends_on:
       - influxdb
-    volumes:
-      - ./csv:/data/csv:ro
     environment:
       - INFLUX_URL=${INFLUX_URL}
       - INFLUX_TOKEN=${INFLUX_TOKEN}
       - INFLUX_ORG=${INFLUX_ORG}
       - INFLUX_BUCKET=${INFLUX_BUCKET}
       - CSV_DIR=/data/csv
+    volumes:
+      - ./csv:/data/csv:ro
+      - ./Python3:/app/Python3:ro
     command: ["/bin/sh","-c","while true; do python /app/Python3/csv_importer.py || true; sleep 60; done"]
     restart: unless-stopped
 
